@@ -25,8 +25,8 @@ runs:
     - name: 'Install NVKR runner'
       run: |
         set -eu
-        export CGO_ENABLED=0 GOOS=linux GOARCH=amd64 GOBIN="$RUNNER_TEMP/nvkr-runner"
-        go install -trimpath -ldflags '-X main.version=dev -X main.commit=unknown' ./cmd/nvkr
+        export CGO_ENABLED=0 GOBIN="$RUNNER_TEMP/nvkr-runner"
+        go install -trimpath -ldflags '-X main.version=v0.1.0-59-g5e619fae -X main.commit=5e619fae' ./cmd/nvkr
         mv "$GOBIN/nvkr" nvkr-exec
       shell: bash -e {0}
     - name: Verify committed Run generation is current
@@ -48,7 +48,7 @@ runs:
       run: |
         set -eu
         [ -n "${NVKR_PIN_SOURCE_TOKEN_0:-}" ] || { printf '%s\n' 'nvkr: [NVKR-E-FETCH-FAILED] source credential is empty' >&2; exit 20; }
-        ./nvkr-exec run generate --engine github --definition inputs/definitions/nvke/definition.yaml --environment inputs/environments/github-release.yaml --root . --check
+        ./nvkr-exec run generate --engine github --definition nvkr-release/definition.yaml --environment nvkr-release/environment-github.yaml --root . --check
       shell: bash -e {0}
     - name: 'Upload NVKR runner'
       uses: ./.github/nvkr-run/actions/ci-upload

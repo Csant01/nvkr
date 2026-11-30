@@ -58,7 +58,7 @@ runs:
           printf 'NVKR-E-ENGINE-CAPABILITY: private bootstrap requires Python 3\n' >&2
           exit 29
         fi
-        exec python3 -I - '-X main.version=dev -X main.commit=unknown' <<'PY'
+        exec python3 -I - '-X main.version=v0.1.0-59-g5e619fae -X main.commit=5e619fae' <<'PY'
         import json
         import os
         import re
